@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061c38">
+<title>TGW | The Great Water Experiment</title>
+<style>
+:root{--bg:#061a33;--panel:#0c294a;--panel2:#10375b;--line:#28618b;--cyan:#70e6ff;--blue:#319cff;--gold:#ffd477;--mint:#7ce7bb;--text:#effaff;--muted:#a8c7df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#14517a 0,transparent 45%),linear-gradient(145deg,#04152b,#082849 55%,#04172d);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:10;background:#04182deF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:12px 16px}.top{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#74f0ff,#278bff);display:grid;place-items:center;color:#05203b;font-weight:950}.brand h1{font-size:15px;letter-spacing:1px;margin:0}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.7px;margin-top:3px}.profile{font-size:11px;color:var(--mint);border:1px solid var(--line);border-radius:30px;padding:8px 11px}
+main{max-width:1200px;margin:auto;padding:18px 14px 40px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-bottom:14px}.hero-copy,.hero-art,.panel,.stat{background:linear-gradient(145deg,#103454ed,#0a2340ed);border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 35px #0003}.hero-copy{padding:clamp(18px,3vw,30px)}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:2px;font-weight:900}.hero h2{font-size:clamp(27px,4vw,43px);line-height:1.06;margin:10px 0}.hero h2 span{color:var(--cyan)}.hero p{font-size:13px;color:#c1d9eb;line-height:1.6;margin:0;max-width:650px}.hero-art{min-height:205px;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(circle at center,#17618b,#0b2c4b 65%,#081e36)}.orbit{width:130px;height:130px;border:1px solid #75eaff88;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 35px #38bdec44}.orbit:before,.orbit:after{content:"";position:absolute;width:190px;height:70px;border:1px solid #5aaeff77;border-radius:50%;transform:rotate(45deg)}.orbit:after{transform:rotate(-45deg)}.orbit b{font-size:36px;color:#dffcff;text-shadow:0 0 20px var(--cyan);z-index:1}.dot{position:absolute;width:10px;height:10px;background:var(--gold);border-radius:50%;box-shadow:0 0 14px var(--gold)}.dot.d1{top:8px;left:60px}.dot.d2{right:4px;bottom:25px;background:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:12px 0 15px}.stat{padding:10px 12px}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font-size:21px;margin-top:3px}.scoreline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.scoreline strong{margin-top:3px}.submit-score{border:1px solid #69dcb9;background:linear-gradient(100deg,#0d765e,#15527a);color:#f0fffb;border-radius:8px;padding:7px 9px;font-size:9px;font-weight:900;cursor:pointer}.submit-score:active{transform:scale(.97)}.stat em{font-style:normal;color:var(--mint);font-size:10px}
+.worldbar{display:none!important}.worldbtn,.tab{background:#0b2541;color:#b8d6e9;border:1px solid #28516f;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:800;cursor:pointer}.worldbtn.active,.tab.active{background:#145078;border-color:#62d8f4;color:#e9fcff}.worldbtn:disabled{opacity:.38;cursor:not-allowed}.layout{display:grid;grid-template-columns:1.35fr .65fr;gap:13px;align-items:start}.panel{padding:15px;margin-bottom:13px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.panel h3{font-size:15px;margin:0}.badge{font-size:9px;color:var(--cyan);border:1px solid #347b9d;border-radius:30px;padding:5px 8px;white-space:nowrap}.muted{font-size:11px;color:var(--muted);line-height:1.5}.stage-title{font-size:20px;margin:3px 0 5px}.stage-desc{font-size:12px;color:#c1d9eb;line-height:1.55;margin:0 0 12px}
+.playfield{position:relative;width:100%;height:min(78vh,760px);min-height:520px;border-radius:14px;border:1px solid #3c9bc7;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#1b9bd0 0%,#0876b4 48%,#063b70 100%);isolation:isolate}
+.playfield:before{content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 18px,#a8f2ff30 19px 20px,transparent 21px 38px);transform:perspective(420px) rotateX(58deg) scale(1.35);animation:waveDrift 16s linear infinite;opacity:.85}
+@keyframes waveDrift{0%{background-position:0 0;transform:perspective(420px) rotateX(58deg) scale(1.35) translateY(0)}50%{background-position:35px 20px;transform:perspective(420px) rotateX(58deg) scale(1.38) translateY(5px)}100%{background-position:70px 40px;transform:perspective(420px) rotateX(58deg) scale(1.35) translateY(0)}}
+.playfield:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,#001c3c66 100%)}
+.particle{position:absolute;z-index:1;transform:translate(-50%,-50%);border:1px solid #b8f4ff99;border-radius:50%;width:62px;height:62px;background:#052c50dc;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 4px 16px #001b3588;transition:.2s}.particle .symbol{font-size:22px;font-weight:900;line-height:1.1}.particle small{font-size:8px;color:#d1f3ff}.particle.collected{opacity:.38;filter:grayscale(1);cursor:default}.particle.collected:after{content:"✓";position:absolute;top:-4px;right:-2px;background:#0d755c;color:white;border-radius:50%;font-size:11px;padding:2px 5px}.fieldlabel{position:absolute;top:10px;left:12px;z-index:3;font-size:9px;color:#d9f5ffb8;pointer-events:none}
+.ship{position:absolute;z-index:4;left:50%;top:84%;width:54px;height:54px;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:37px;filter:drop-shadow(0 0 12px #9ff5ff);transition:left .18s linear,top .18s linear;pointer-events:none}
+.ship:after{content:"";position:absolute;top:40px;width:5px;height:24px;background:linear-gradient(#b8f7ff,transparent);filter:blur(3px);border-radius:50%}
+.particle.found{border-color:#ffe08a;box-shadow:0 0 22px #ffe08a99;opacity:.55}
+.controls{position:absolute;z-index:6;left:50%;bottom:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 10px;border:1px solid #9beaff88;border-radius:14px;background:#031d36b8;backdrop-filter:blur(5px);max-width:calc(100% - 20px)}.controls>div:first-child{text-align:center}.controls .muted{font-size:9px;line-height:1.2}.dpad{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px}.dpad button{width:42px;height:38px;border:1px solid #70c9ef;border-radius:9px;background:#0b3558;color:#e9fbff;font-size:17px;font-weight:900;touch-action:none;box-shadow:0 2px 7px #00132688}.dpad button:active{background:#1879a8;transform:scale(.96)}.next-level{display:none;margin:12px 0;padding:13px;border:1px solid #5ad8a9;border-radius:13px;background:linear-gradient(110deg,#0c493f,#0b3150);align-items:center;justify-content:space-between;gap:12px}.next-level.show{display:flex}.next-level strong{font-size:12px;color:#a5f4d0}.next-level small{display:block;color:#c4e6ed;font-size:10px;margin-top:3px}
+.objective{background:#08213a;border:1px solid #2d688e;border-radius:12px;padding:11px 12px;margin-bottom:11px}.objective b{color:var(--gold);font-size:11px}.objective p{margin:4px 0 0;color:#c7e1f3;font-size:11px;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:10px 13px;font-size:11px;font-weight:850;cursor:pointer}.primary{background:linear-gradient(100deg,#70eaff,#4a9dff);color:#04213a}.secondary{background:#16496d;color:#e7f8ff;border:1px solid #397da5}.btn:disabled{opacity:.4;cursor:not-allowed}
+.inventory{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chip{font-size:10px;padding:7px 9px;border-radius:9px;background:#071f38;border:1px solid #285779;color:#d7efff}.chip b{color:var(--cyan)}
+.tasklist{display:grid;gap:7px}.task{display:flex;align-items:flex-start;gap:8px;padding:9px;border:1px solid #254d6c;border-radius:10px;background:#0a2340}.check{width:20px;height:20px;border-radius:6px;background:#153d5c;display:grid;place-items:center;color:var(--mint);font-size:12px;flex-shrink:0}.task strong{font-size:11px;display:block}.task small{font-size:9px;color:var(--muted)}
+.research-form label{display:block;font-size:10px;color:#c5ddec;margin:10px 0 5px}.research-form input,.research-form textarea,.research-form select{width:100%;background:#061d34;border:1px solid #2b597a;color:white;border-radius:9px;padding:10px;font:inherit;font-size:11px}.research-form textarea{min-height:65px;resize:vertical}
+.feed{max-height:210px;overflow:auto;font-size:10px;color:#c8e3f3;line-height:1.55}.feed div{padding:7px 0;border-bottom:1px solid #214461}.feed b{color:var(--cyan)}
+.progress{height:7px;background:#06182b;border-radius:20px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63e7ee,#4e9fff);transition:width .25s}
+.notice{border-left:3px solid var(--gold);background:#332f24;color:#f5dfa8;padding:9px 10px;border-radius:0 8px 8px 0;font-size:9px;line-height:1.5;margin-top:10px}
+#toast{position:fixed;z-index:30;bottom:18px;left:50%;transform:translateX(-50%);display:none;max-width:92%;background:#04172b;border:1px solid #63d9f5;color:white;padding:11px 15px;border-radius:12px;font-size:12px;box-shadow:0 8px 25px #0009;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:#001326cc;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{width:min(500px,100%);background:#0d2b49;border:1px solid #4c9fc6;border-radius:17px;padding:18px;box-shadow:0 20px 60px #0009}.modalbox h3{margin:0 0 8px}.choices{display:grid;gap:7px;margin-top:12px}.choices button{text-align:left}
+footer{text-align:center;color:#7fa1bb;font-size:9px;padding:18px}
+@media(max-width:760px){.hero,.layout{grid-template-columns:1fr}.hero-art{min-height:150px}.stats{grid-template-columns:repeat(3,1fr)}.profile{font-size:9px}.playfield{width:100vw;height:100vh;height:100dvh;min-height:560px;margin-left:calc(50% - 50vw);border-left:0;border-right:0;border-radius:0}}
+@media(max-width:420px){.brand h1{font-size:12px}.stats{grid-template-columns:repeat(2,1fr)}.particle{width:55px;height:55px}.particle .symbol{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">TGW</div><div><h1>THE GREAT WATER EXPERIMENT</h1><small>TWINVERSE GOSHEN • OPEN RESEARCH FRONTIER</small></div></div><div class="profile">● DEMO RESEARCHER #TGW-001</div></div></header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow">A CONTINUOUS SCIENTIFIC ADVENTURE</div><h2>Explore water.<br><span>Follow the evidence.</span></h2><p>Travel from atoms and primordial water to ancient oceans, liquid-water mysteries and habitable worlds. Collect scientific knowledge, run educational simulations and add each completed investigation to your research journal.</p></div>
+ <div class="hero-art"><div class="orbit"><b>H₂O</b><i class="dot d1"></i><i class="dot d2"></i></div></div>
+</section>
+<section class="stats">
+ <div class="stat"><small>💠 TGW POINTS</small><div class="scoreline"><strong id="points">100</strong><button class="submit-score" id="submitScore" type="button">✉ SUBMIT SCORE</button></div><em>Copies score and opens email to Twinverse Goshen</em></div>
+ <div class="stat"><small>🔬 DISCOVERIES</small><strong id="discoveries">0</strong><em>Knowledge collected</em></div>
+ <div class="stat"><small>📚 RESEARCH BLOCKS</small><strong id="blocks">0</strong><em>Local research journal</em></div>
+ <div class="stat"><small>🌌 WORLDS OPEN</small><strong id="worldsOpen">1</strong><em>Progressive access</em></div>
+ <div class="stat"><small>🏅 REPUTATION</small><strong id="rep">0</strong><em>Research participation</em></div>
+</section>
+<nav class="worldbar" id="worldbar">
+ <button class="worldbtn active" data-world="0">Ⅰ Atomic Universe</button>
+ <button class="worldbtn" data-world="1" disabled>Ⅱ Primordial Water 🔒</button>
+ <button class="worldbtn" data-world="2" disabled>Ⅲ Ancient Oceans 🔒</button>
+ <button class="worldbtn" data-world="3" disabled>Ⅳ Liquid Water 🔒</button>
+ <button class="worldbtn" data-world="4" disabled>Ⅴ Water Paradox 🔒</button>
+ <button class="worldbtn" data-world="5" disabled>Ⅵ Habitable Water 🔒</button>
+ <button class="worldbtn" data-world="6" disabled>Ⅶ Beyond Earth 🔒</button>
+</nav>
+<div class="layout">
+ <div>
+  <section class="panel">
+   <div class="panelhead"><h3 id="worldHeading">Ⅰ THE ATOMIC UNIVERSE</h3><span class="badge" id="worldBadge">WORLD 1 • ACTIVE</span></div>
+   <h2 class="stage-title" id="stageTitle">Discover the ingredients of water</h2>
+   <p class="stage-desc" id="stageDesc">Begin at the atomic scale. Find hydrogen and oxygen, then assemble a simple water molecule. This is an educational model of the atoms that make up water.</p>
+   <div class="objective"><b id="objectiveTitle">MISSION: BUILD YOUR FIRST WATER MOLECULE</b><p id="objectiveText">Collect 2 hydrogen atoms and 1 oxygen atom. Then combine them to form H₂O.</p></div>
+   <div class="playfield" id="field"><div class="fieldlabel" id="fieldLabel">PILOT THE RESEARCH SHIP • MOVE CLOSE TO EACH SIGNAL</div><div class="ship" id="ship" aria-label="Research spaceship">🚀</div><div class="controls"><div><b style="font-size:10px;color:var(--cyan)">SHIP NAVIGATION</b><div class="muted">Fly near each glowing research marker.</div></div><div class="dpad" aria-label="Spaceship direction controls"><button data-move="left" aria-label="Move left">◀</button><button data-move="up" aria-label="Move up">▲</button><button data-move="down" aria-label="Move down">▼</button><button data-move="right" aria-label="Move right">▶</button></div></div></div>
+   <div class="inventory" id="inventory"><span class="chip">Hydrogen <b id="hCount">0</b></span><span class="chip">Oxygen <b id="oCount">0</b></span><span class="chip">Electrons <b id="eCount">0</b></span><span class="chip">H₂O <b id="waterCount">0</b></span></div>
+   <div class="row" style="margin-top:12px"><button class="btn primary" id="mainAction">COMBINE PARTICLES → H₂O</button></div>
+   <div class="next-level" id="nextLevel"><div><strong id="nextLevelTitle">LEVEL 2 UNLOCKED</strong><small id="nextLevelText">Your next research frontier is ready.</small></div><button class="btn primary" id="proceedBtn">PROCEED TO LEVEL 2 →</button></div>
+   <div class="progress"><span id="worldProgress"></span></div><div class="muted" id="progressText">World progress: 0%</div>
+  </section>
+  <section class="panel" id="researchDesk">
+   <div class="panelhead"><h3>🧪 Research Desk</h3><span class="badge" id="researchLevelBadge">RESEARCH LEVELS</span></div>
+   <p class="muted">After completing the spaceship mission, answer the level’s research question. Choose an answer from the dropdown. If it is incorrect, try again. You must pass this research check before proceeding to the next world.</p>
+   <div id="researchLevelStatus" class="objective"><b>RESEARCH CHECK LOCKED</b><p>Complete the playground mission to unlock its question.</p></div>
+   <div id="researchLevelList" class="tasklist"></div>
+   <div class="research-form" id="researchForm" style="display:none;margin-top:12px">
+    <p class="muted" id="researchFocus"></p>
+    <label for="researchAnswer">LEVEL QUESTION — SELECT YOUR ANSWER</label>
+    <select id="researchAnswer"><option value="">Choose an answer…</option></select>
+    <button class="btn primary" id="checkResearch" style="margin-top:10px">CHECK ANSWER</button>
+    <p class="muted" id="researchFeedback" aria-live="polite"></p>
+   </div>
+  </section>
+ </div>
+ <aside>
+  <section class="panel"><div class="panelhead"><h3>🧭 Mission checklist</h3><span class="badge">STEP BY STEP</span></div><div class="tasklist" id="taskList"></div></section>
+  <section class="panel"><div class="panelhead"><h3>📖 Research Journal</h3><span class="badge" id="journalCount">0 ENTRIES</span></div><div class="feed" id="journal"><div>Your research journey begins here. Complete the first mission to create your first entry.</div></div></section>
+  <section class="panel"><div class="panelhead"><h3>🌐 Open Research Frontier</h3></div><p class="muted" id="frontierText">Every completed world unlocks a new research frontier. Earlier worlds remain available for further investigation.</p><div class="notice">Scientific integrity: this game contains simplified educational interactions. It does not prove a scientific discovery. Established findings, active hypotheses and unresolved questions will be labelled separately as the research journey advances.</div></section>
+ </aside>
+</div>
+<footer>© TGW • TWINVERSE GOSHEN RESEARCH NETWORK • Educational prototype • Progress is saved in this browser only. No wallet, token transfer or live blockchain transaction.</footer>
+</main>
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="modalbox"><h3 id="modalTitle">Research question</h3><p class="muted" id="modalText"></p><div class="choices" id="choices"></div><button class="btn secondary" id="closeModal" style="margin-top:12px">CLOSE</button></div></div>
+<script>
+const worlds=[
+ {name:'Ⅰ THE ATOMIC UNIVERSE',title:'Discover the ingredients of water',desc:'Begin at the atomic scale. Find hydrogen and oxygen, then assemble a simple water molecule. This is an educational model of the atoms that make up water.',mission:'BUILD YOUR FIRST WATER MOLECULE',objective:'Collect 2 hydrogen atoms and 1 oxygen atom. Then combine them to form H₂O.',label:'ATOMIC FIELD • TAP PARTICLES TO COLLECT',items:[['H','HYDROGEN',15,25,'h'],['H','HYDROGEN',38,65,'h'],['O','OXYGEN',67,28,'o'],['e⁻','ELECTRON',85,65,'e']],tasks:['Collect two hydrogen atoms','Collect one oxygen atom','Combine atoms into H₂O','Explore the electron question'],question:'What is the chemical formula of water?',answers:['H₂O','HO₂','H₃O'],correct:0,explain:'A water molecule contains two hydrogen atoms bonded to one oxygen atom.',frontier:'How did hydrogen and oxygen become available in the early universe and in star-forming environments?'},
+ {name:'Ⅱ PRIMORDIAL WATER',title:'Search for water before Earth',desc:'Travel into a young star system. Explore icy grains, molecular clouds and small bodies that may preserve clues about water in the early Solar System.',mission:'TRACE WATER THROUGH THE YOUNG SOLAR SYSTEM',objective:'Collect an interstellar ice grain, a comet sample and an asteroid sample. Then investigate the evidence for Earth’s water sources.',label:'PROTO-SOLAR FIELD • COLLECT CLUES',items:[['❄','ICE GRAIN',17,27,'ice'],['☄','COMET',48,58,'comet'],['◉','ASTEROID',78,25,'asteroid'],['H₂O','SPACE WATER',80,75,'space']],tasks:['Find an icy interstellar grain','Examine a comet sample','Examine an asteroid sample','Answer the origin question'],question:'Which statement best reflects current research on Earth’s water?',answers:['All Earth’s water definitely came from comets','Water may have multiple sources, including water-rich asteroids and material inherited during formation','Earth’s water was created by modern plants'],correct:1,explain:'Evidence supports a complex history. Water may have been inherited from building materials and delivered or redistributed by water-rich bodies. The relative contributions remain studied.',frontier:'Which isotopic and geological clues can distinguish different possible sources of Earth’s water?'},
+ {name:'Ⅲ ANCIENT OCEANS',title:'Reconstruct the first oceans',desc:'Explore early Earth, cooling surfaces, volcanic gases and the transition toward stable bodies of liquid water. Build a model of an ancient ocean environment.',mission:'RECONSTRUCT AN EARLY OCEAN',objective:'Collect an atmosphere clue, a volcanic clue and a water-cycle clue. Then answer how oceans could accumulate.',label:'EARLY EARTH • FOLLOW THE WATER',items:[['☁','ATMOSPHERE',18,25,'air'],['🌋','VOLCANISM',48,65,'volcano'],['💧','CONDENSATION',78,25,'rain'],['🌊','OCEAN BASIN',80,75,'ocean']],tasks:['Investigate early atmosphere','Explore volcanic outgassing','Trace cooling and condensation','Answer the ancient-ocean question'],question:'What process could help liquid water accumulate on a cooling early Earth?',answers:['Cooling allowed water vapour to condense and collect','The oceans formed from modern glaciers only','Oxygen instantly changed into seawater'],correct:0,explain:'As Earth cooled, water vapour could condense and accumulate. The timing and conditions of the earliest stable oceans remain active research topics.',frontier:'What do ancient minerals and rocks reveal about when liquid water was present on Earth?'},
+ {name:'Ⅳ LIQUID WATER',title:'Investigate the unusual liquid',desc:'Enter the liquid-water laboratory. Explore hydrogen bonding, heat capacity, surface tension and the density behaviour that helps ice float.',mission:'UNLOCK THE PROPERTIES OF LIQUID WATER',objective:'Collect four property markers and answer a question about water’s density.',label:'LIQUID WATER LAB • EXPLORE PROPERTIES',items:[['〰','H-BONDING',15,25,'bond'],['♨','HEAT CAPACITY',48,25,'heat'],['◌','SURFACE TENSION',78,55,'surface'],['🧊','ICE / DENSITY',28,75,'iceprop']],tasks:['Explore hydrogen bonding','Explore heat capacity','Explore surface tension','Investigate water density'],question:'At about what temperature does pure water have its maximum density at standard atmospheric pressure?',answers:['0°C','4°C','100°C'],correct:1,explain:'Pure water reaches maximum density at about 4°C at standard atmospheric pressure. This is one of water’s important anomalies.',frontier:'How do water’s molecular arrangements change with temperature, pressure and confinement?'},
+ {name:'Ⅴ THE WATER PARADOX',title:'Investigate open scientific questions',desc:'Move from established properties to difficult questions. Explore supercooling, high- and low-density liquid behaviour and water under extreme pressure.',mission:'EXAMINE THE WATER PARADOXES',objective:'Collect the three research dossiers. Distinguish observed phenomena from hypotheses that remain under investigation.',label:'WATER PARADOX FIELD • OPEN DOSSIERS',items:[['❄','SUPERCOOLING',18,27,'super'],['◈','DENSITY STATES',50,65,'density'],['⬡','HIGH PRESSURE',80,25,'pressure'],['?','OPEN QUESTION',80,78,'open']],tasks:['Study supercooled water','Explore density fluctuations','Explore high-pressure water','Answer the research-status question'],question:'The proposed second critical point in supercooled water is best described as:',answers:['A universally settled fact with no debate','A scientific hypothesis supported by research but still difficult to test and interpret','A property that occurs only in boiling water'],correct:1,explain:'The second-critical-point scenario is an influential hypothesis in the study of water. Its status and interpretation remain subjects of scientific investigation.',frontier:'Which experiments and models can best test competing explanations for water’s anomalous behaviour?'},
+ {name:'Ⅵ HABITABLE WATER',title:'Ask when water can support life',desc:'Investigate water environments, chemistry, energy sources and stability. Water is essential to all known life, but not every body of liquid water is habitable.',mission:'INVESTIGATE HABITABILITY CONDITIONS',objective:'Collect clues about liquid water, chemical ingredients and usable energy. Then evaluate what makes an environment potentially habitable.',label:'HABITABILITY FIELD • SEEK THE CONDITIONS',items:[['💧','LIQUID WATER',18,25,'liquid'],['⚗','CHEMISTRY',50,65,'chem'],['⚡','ENERGY SOURCE',80,25,'energy'],['🦠','MICROBIAL LIFE',80,78,'microbe']],tasks:['Find persistent liquid water','Investigate chemical ingredients','Identify a possible energy source','Answer the habitability question'],question:'Does finding liquid water alone prove that an environment contains life?',answers:['Yes, liquid water always means life','No, it may be a key requirement, but other conditions and evidence are needed','Only if the water is frozen'],correct:1,explain:'Liquid water is a major habitability factor for life as we know it, but it does not establish that life exists. Chemistry, energy, stability and direct evidence matter.',frontier:'What combinations of water chemistry, energy and environmental stability could support life?'},
+ {name:'Ⅶ WATER BEYOND EARTH',title:'Explore oceans beyond our planet',desc:'Investigate possible water environments on Mars, Europa and Enceladus, and consider how scientists search for signs of habitability beyond Earth.',mission:'EXPLORE EXTRATERRESTRIAL WATER',objective:'Collect three planetary exploration clues and answer what evidence researchers would seek next.',label:'EXOPLANETARY & PLANETARY WATER FIELD',items:[['🔴','ANCIENT MARS',18,25,'mars'],['🪐','EUROPA',50,65,'europa'],['💦','ENCELADUS',80,25,'enceladus'],['🔭','LIFE DETECTION',80,78,'detect']],tasks:['Investigate ancient Martian water','Explore Europa’s ocean evidence','Explore Enceladus plume evidence','Answer the exploration question'],question:'What would be strongest evidence for a potentially habitable ocean world?',answers:['A blue-looking surface in a picture alone','Multiple independent measurements of water, chemistry, energy and environmental conditions','A planet’s name'],correct:1,explain:'Habitability assessments combine multiple lines of evidence. Detecting life would require much stronger evidence than identifying water alone.',frontier:'What future measurements could test whether ocean worlds are habitable or inhabited?'}
+];
+const researchLevels=[
+ {title:'Water’s Building Blocks',focus:'Investigate the atoms and bonds that make a water molecule.',question:'Which combination of atoms forms one water molecule?',answers:['One hydrogen and two oxygen atoms','Two hydrogen and one oxygen atom','Two oxygen atoms only'],correct:1,explain:'A water molecule is H₂O: two hydrogen atoms bonded to one oxygen atom.'},
+ {title:'Where Did Earth’s Water Come From?',focus:'Investigate possible sources of water in the early Solar System.',question:'Which statement best reflects current research on the origin of Earth’s water?',answers:['All Earth’s water definitely came from comets','Water may have multiple sources, including water-rich asteroids and material inherited during formation','Earth’s water was created by modern plants'],correct:1,explain:'Evidence points to a complex history. Multiple sources may have contributed, and their relative contributions remain under study.'},
+ {title:'The First Oceans',focus:'Investigate how early Earth cooled and how water could collect at its surface.',question:'What process could help liquid water accumulate on a cooling early Earth?',answers:['Water vapour condensed as the surface cooled','Modern glaciers melted','Oxygen instantly changed into seawater'],correct:0,explain:'As Earth cooled, water vapour could condense and collect. The timing and conditions of the earliest oceans remain research topics.'},
+ {title:'Why Is Liquid Water Unusual?',focus:'Investigate hydrogen bonding and water’s unusual physical properties.',question:'At about what temperature does pure water have its maximum density at standard atmospheric pressure?',answers:['0°C','4°C','100°C'],correct:1,explain:'Pure water reaches maximum density at about 4°C at standard atmospheric pressure.'},
+ {title:'The Water Paradox',focus:'Separate observed water anomalies from explanations that remain under investigation.',question:'How should the proposed second critical point in supercooled water be described?',answers:['A universally settled fact','A scientific hypothesis supported by research but still under investigation','A property found only in boiling water'],correct:1,explain:'The second-critical-point scenario is an influential hypothesis, but its status and interpretation remain subjects of scientific investigation.'},
+ {title:'Water and Habitability',focus:'Investigate why liquid water alone does not prove that an environment supports life.',question:'Does finding liquid water alone prove that an environment contains life?',answers:['Yes, liquid water always means life','No. Chemistry, energy, stability and further evidence are also needed','Only if the water is frozen'],correct:1,explain:'Liquid water is important for life as we know it, but it does not establish that life exists.'},
+ {title:'Oceans Beyond Earth',focus:'Plan an investigation of possible oceans on Mars, Europa or Enceladus.',question:'What would provide the strongest assessment of a potentially habitable ocean world?',answers:['A blue-looking surface in one picture','Multiple independent measurements of water, chemistry, energy and environmental conditions','The planet’s name'],correct:1,explain:'Habitability assessments combine multiple independent lines of evidence. Finding water alone is not evidence of life.'}
+];
+let state={world:0,points:100,rep:0,blocks:0,discoveryTotal:0,counts:{h:0,o:0,e:0,water:0},collected:{},completed:{},researchDone:{},journal:[]};
+const $=id=>document.getElementById(id);
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>$('toast').style.display='none',2600)}
+function save(){try{localStorage.setItem('tgw_open_research_v3',JSON.stringify(state))}catch(e){}}
+function load(){try{let x=JSON.parse(localStorage.getItem('tgw_open_research_v3'));if(x&&x.counts&&Array.isArray(x.journal))state={...state,...x}}catch(e){}}
+function addJournal(title,detail){state.journal.unshift({title,detail,date:new Date().toLocaleString()});renderJournal();save()}
+function renderJournal(){$('journalCount').textContent=state.journal.length+' ENTRIES';$('journal').innerHTML=state.journal.length?state.journal.map(x=>'<div><b>'+esc(x.title)+'</b><br>'+esc(x.detail)+'<br><small style="color:#7fa8c2">'+esc(x.date)+'</small></div>').join(''):'<div>Your research journey begins here.</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buildScoreReport(){
+ const passed=Object.keys(state.researchDone||{}).filter(k=>state.researchDone[k]).length;
+ const worldsDone=Object.keys(state.completed||{}).filter(k=>state.completed[k]).length;
+ const lines=['TGW — THE GREAT WATER EXPERIMENT','Player Score Report','TGW Points: '+state.points,'Discoveries: '+state.discoveryTotal,'Research Blocks: '+state.blocks,'Worlds completed: '+worldsDone+'/'+worlds.length,'Research levels passed: '+passed+'/'+researchLevels.length,'Reputation: '+state.rep,'Current level: '+(state.world+1)+' — '+worlds[state.world].name,'','Research Journal:',...(state.journal||[]).map((j,i)=>(i+1)+'. '+j.title+' — '+j.detail+' ('+j.date+')')];
+ return lines.join('\n');
+}
+async function submitScore(){
+ const report=buildScoreReport();let copied=false;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(report);copied=true;}else{const box=document.createElement('textarea');box.value=report;box.style.position='fixed';box.style.opacity='0';document.body.appendChild(box);box.select();copied=document.execCommand('copy');box.remove();}}catch(e){}
+ const subject=encodeURIComponent('TGW Score Submission — '+state.points+' Points');
+ const body=encodeURIComponent((copied?'My TGW score report has been copied to the clipboard. I am including it below.\n\n':'')+report);
+ toast(copied?'Score report copied. Opening your email app…':'Opening your email app. You can copy the report from the game if needed.');
+ window.location.href='mailto:twinversenft@gmail.com?subject='+subject+'&body='+body;
+}
+$('submitScore').addEventListener('click',submitScore);
+function renderStats(){$('points').textContent=state.points;$('discoveries').textContent=state.discoveryTotal;$('blocks').textContent=state.blocks;$('rep').textContent=state.rep;$('worldsOpen').textContent=Math.min(worlds.length,1+Object.keys(state.completed).filter(k=>state.completed[k]).length)}
+function renderResearchDesk(){
+ const done=state.researchDone||{};const level=state.world;const r=researchLevels[level];
+ $('researchLevelBadge').textContent='RESEARCH LEVEL '+(level+1)+' / '+researchLevels.length;
+ $('researchLevelList').innerHTML=researchLevels.map((x,i)=>{let isDone=!!done[i],isCurrent=i===level;let status=isDone?'✓ PASSED':isCurrent?(state.completed[i]?'● QUESTION AVAILABLE':'🔒 COMPLETE PLAYGROUND FIRST'):'🔒 LOCKED';return '<div class="task"><div class="check">'+(isDone?'✓':isCurrent?'•':'🔒')+'</div><div><strong>RESEARCH LEVEL '+(i+1)+': '+esc(x.title)+'</strong><small>'+status+'</small></div></div>'}).join('');
+ if(!r){$('researchLevelStatus').innerHTML='<b>ALL RESEARCH LEVELS COMPLETED</b><p>You have completed all currently available research levels.</p>';$('researchForm').style.display='none';return;}
+ if(done[level]){$('researchLevelStatus').innerHTML='<b>RESEARCH LEVEL '+(level+1)+' PASSED</b><p>Correct answer recorded. Use the Proceed button in the playground panel to enter the next level.</p>';$('researchForm').style.display='none';return;}
+ if(!state.completed[level]){$('researchLevelStatus').innerHTML='<b>RESEARCH LEVEL '+(level+1)+' LOCKED</b><p>Complete every playground discovery'+(level===0?' and combine the atoms into H₂O':'')+'. Your question and answer dropdown will unlock here automatically.</p>';$('researchForm').style.display='none';return;}
+ $('researchLevelStatus').innerHTML='<b>RESEARCH LEVEL '+(level+1)+' — '+esc(r.title)+'</b><p>Playground completed! Select one answer from the dropdown and press CHECK ANSWER. If incorrect, choose again and retry. Passing this question unlocks the next level.</p>';
+ $('researchFocus').innerHTML='<b>'+esc(r.focus)+'</b><br>'+esc(r.question);
+ const select=$('researchAnswer');select.innerHTML='<option value="">— Select your answer —</option>'+r.answers.map((a,i)=>'<option value="'+i+'">'+esc(a)+'</option>').join('');
+ $('researchFeedback').textContent='';$('researchFeedback').style.color='var(--muted)';$('researchForm').style.display='block';
+}
+function renderWorld(){
+ const w=worlds[state.world];$('worldHeading').textContent=w.name;$('stageTitle').textContent=w.title;$('stageDesc').textContent=w.desc;$('objectiveTitle').textContent='MISSION: '+w.mission;$('objectiveText').textContent=w.objective;$('fieldLabel').textContent=w.label;$('worldBadge').textContent='WORLD '+(state.world+1)+' • '+(state.completed[state.world]?'COMPLETED':'ACTIVE');
+ const field=$('field');field.querySelectorAll('.particle').forEach(x=>x.remove());let col=state.collected[state.world]||[];w.items.forEach((it,i)=>{let b=document.createElement('div');b.className='particle'+(col.includes(i)?' collected found':'');b.style.left=it[2]+'%';b.style.top=it[3]+'%';b.innerHTML='<span class="symbol">'+it[0]+'</span><small>'+it[1]+'</small>';field.appendChild(b)});
+ if(!window.shipPos)window.shipPos={x:50,y:84};updateShip();
+ const next=state.world+1,ready=!!state.completed[state.world]&&!!(state.researchDone||{})[state.world]&&next<worlds.length;$('nextLevel').classList.toggle('show',ready);if(!ready&&state.completed[state.world]&&next<worlds.length&&!((state.researchDone||{})[state.world])){$('nextLevel').classList.remove('show');}if(ready){$('nextLevelTitle').textContent='LEVEL '+(next+1)+' UNLOCKED';$('nextLevelText').textContent=worlds[next].name+' is now ready for exploration.';$('proceedBtn').textContent='PROCEED TO LEVEL '+(next+1)+' →'}
+ $('taskList').innerHTML=w.tasks.map((t,i)=>'<div class="task"><div class="check">'+((col.length>=w.items.length&&i<w.tasks.length-1)||state.completed[state.world]?'✓':i===col.length?'•':'')+'</div><div><strong>'+esc(t)+'</strong><small>'+(i<col.length?'DISCOVERY RECORDED':'PENDING')+'</small></div></div>').join('');
+ let pct=state.completed[state.world]?100:Math.round(col.length/w.items.length*80);$('worldProgress').style.width=pct+'%';$('progressText').textContent='World progress: '+pct+'% • '+col.length+'/'+w.items.length+' discoveries collected';
+ $('hCount').textContent=state.counts.h;$('oCount').textContent=state.counts.o;$('eCount').textContent=state.counts.e;$('waterCount').textContent=state.counts.water;
+ $('inventory').style.display=state.world===0?'flex':'none';$('mainAction').textContent=state.world===0?'COMBINE PARTICLES → H₂O':'COMPLETE PLAYGROUND TASK';$('mainAction').disabled=state.completed[state.world]===true;
+ $('frontierText').textContent=w.frontier;
+ renderStats();renderJournal();renderResearchDesk();save()
+}
+function collect(i){
+ let w=worlds[state.world],col=state.collected[state.world]||(state.collected[state.world]=[]);if(col.includes(i))return;col.push(i);let item=w.items[i],kind=item[4];
+ if(state.world===0){if(kind==='h')state.counts.h++;if(kind==='o')state.counts.o++;if(kind==='e')state.counts.e++}
+ state.discoveryTotal++;state.points+=10;state.rep+=2;addJournal('Discovery: '+item[1],'Collected an educational research marker in '+w.name+'.');renderWorld();toast(item[1]+' discovery recorded. +10 TGW points.')
+}
+function openQuestion(){
+ let w=worlds[state.world],col=state.collected[state.world]||[];if(col.length<w.items.length){toast('Explore all marked discoveries in this field first.');return}
+ $('modalTitle').textContent=w.question;$('modalText').textContent='Choose the best-supported answer. A correct answer completes this world’s current mission.';$('choices').innerHTML='';
+ w.answers.forEach((a,i)=>{let b=document.createElement('button');b.className='btn secondary';b.textContent=a;b.onclick=()=>{if(i===w.correct){completeWorld(w)}else{toast('Try again. Review the discoveries and think about the evidence.')}};$('choices').appendChild(b)});
+ $('modal').classList.add('show')
+}
+function completeWorld(w){
+ $('modal').classList.remove('show');if(state.completed[state.world])return;state.completed[state.world]=true;state.points+=50;state.rep+=15;state.blocks++;addJournal('Research Block #'+state.blocks+': '+w.title,w.explain);renderWorld();toast('Level completed! Your next level is now available below the field.');
+}
+function combine(){
+ const w=worlds[state.world],col=state.collected[state.world]||[];
+ if(col.length<w.items.length){toast('Fly the spaceship near every glowing marker before completing this playground task.');return;}
+ if(state.counts.h<2||state.counts.o<1){toast('You need 2 hydrogen atoms and 1 oxygen atom before combining.');return;}
+ if(state.counts.water>0){completeWorld(w);return;}
+ state.counts.h-=2;state.counts.o-=1;state.counts.water++;state.points+=25;state.rep+=5;
+ addJournal('Molecule assembled: H₂O','Combined two hydrogen atoms with one oxygen atom in the educational model.');
+ completeWorld(w);toast('H₂O assembled! Playground task completed. Your Research Desk question is now unlocked.');
+}
+function updateShip(){const ship=$('ship');if(ship&&window.shipPos){ship.style.left=window.shipPos.x+'%';ship.style.top=window.shipPos.y+'%';}}
+function moveShip(dir){if(state.completed[state.world])return;const step=5;let p=window.shipPos||{x:50,y:84};if(dir==='up')p.y-=step;if(dir==='down')p.y+=step;if(dir==='left')p.x-=step;if(dir==='right')p.x+=step;p.x=Math.max(7,Math.min(93,p.x));p.y=Math.max(12,Math.min(86,p.y));window.shipPos=p;updateShip();
+ const field=$('field'),rect=field.getBoundingClientRect(),items=worlds[state.world].items,col=state.collected[state.world]||[];
+ items.forEach((it,i)=>{if(col.includes(i))return;const dx=(p.x-it[2])*rect.width/100,dy=(p.y-it[3])*rect.height/100;if(Math.hypot(dx,dy)<48){collect(i);}});
+}
+document.querySelectorAll('[data-move]').forEach(btn=>{const dir=btn.dataset.move;btn.addEventListener('click',()=>moveShip(dir));btn.addEventListener('touchstart',e=>{e.preventDefault();moveShip(dir)},{passive:false});});
+document.addEventListener('keydown',e=>{const dirs={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};if(dirs[e.key]&&document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();moveShip(dirs[e.key]);}});
+$('proceedBtn').onclick=()=>{if(!state.completed[state.world]||state.world>=worlds.length-1)return;state.world++;window.shipPos={x:50,y:84};renderWorld();$('worldHeading').scrollIntoView({behavior:'smooth',block:'start'});toast('Welcome to '+worlds[state.world].name)};
+function checkResearch(){
+ const level=state.world,r=researchLevels[level],choice=$('researchAnswer').value;
+ if(!state.completed[level]){toast('Complete the playground mission first.');return;}
+ if(choice===''){$('researchFeedback').textContent='Please choose an answer before checking.';return;}
+ if(Number(choice)!==r.correct){$('researchFeedback').textContent='Not quite. Review the level discoveries and try again.';$('researchFeedback').style.color='#ffd477';toast('Incorrect answer. You can try again.');return;}
+ state.researchDone=state.researchDone||{};state.researchDone[level]=true;state.points+=20;state.rep+=5;
+ addJournal('Research Level '+(level+1)+' passed: '+r.title,r.explain);renderStats();renderWorld();toast('Correct! Research Level '+(level+1)+' passed. Next world unlocked.');
+}
+$('mainAction').onclick=()=>{if(state.world===0){combine();return;}const w=worlds[state.world],col=state.collected[state.world]||[];if(col.length<w.items.length){toast('Collect every research marker first.');return;}completeWorld(w);toast('Playground task completed. Your Research Desk question is now unlocked.');};
+$('checkResearch').onclick=checkResearch;$('closeModal').onclick=()=>$('modal').classList.remove('show');
+
+load();state.researchDone=state.researchDone||{};if(!Number.isInteger(state.world)||state.world<0||state.world>=worlds.length)state.world=0;renderWorld();
+</script>
+</body>
+</html>
